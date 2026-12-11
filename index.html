@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M-SPACE CORP. // Precision Digital Systems & Local AI Architecture</title>
+  <meta name="description" content="M-SPACE CORP. — Software Engineering & Digital Product Studio led by Maulana Ahmad Khairunnas (Lana). Precision web systems, Laravel engineering, and local Ollama AI architecture." />
+
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            paper: 'var(--bg-primary)',
+            surface: 'var(--bg-surface)',
+            ink: 'var(--text-primary)',
+            slate: 'var(--text-muted)',
+            vermilion: '#E63900',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root,
+    [data-theme="paper"] {
+      --bg-primary: #F3F2EE;
+      --bg-surface: #EAE8E1;
+      --bg-elevated: #FAF9F6;
+      --text-primary: #111111;
+      --text-muted: #5A5955;
+      --border-hairline: rgba(17, 17, 17, 0.14);
+      --border-strong: rgba(17, 17, 17, 0.36);
+      --grid-line: rgba(17, 17, 17, 0.05);
+      --vermilion: #E63900;
+      --canvas-bg: #EBE9E2;
+      --canvas-line: rgba(17, 17, 17, 0.24);
+      --canvas-accent: #E63900;
+      --knob-track: rgba(17, 17, 17, 0.18);
+      --selection-bg: #111111;
+      --selection-fg: #F3F2EE;
+    }
+
+    [data-theme="obsidian"] {
+      --bg-primary: #111111;
+      --bg-surface: #181816;
+      --bg-elevated: #1D1D1B;
+      --text-primary: #F3F2EE;
+      --text-muted: #98968E;
+      --border-hairline: rgba(243, 242, 238, 0.14);
+      --border-strong: rgba(243, 242, 238, 0.34);
+      --grid-line: rgba(243, 242, 238, 0.045);
+      --vermilion: #E63900;
+      --canvas-bg: #151513;
+      --canvas-line: rgba(243, 242, 238, 0.26);
+      --canvas-accent: #E63900;
+      --knob-track: rgba(243, 242, 238, 0.22);
+      --selection-bg: #E63900;
+      --selection-fg: #F3F2EE;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    ::selection {
+      background: var(--selection-bg);
+      color: var(--selection-fg);
+    }
+
+    html, body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+
+    .hairline {
+      border-color: var(--border-hairline);
+    }
+
+    .hairline-strong {
+      border-color: var(--border-strong);
+    }
+
+    .bg-grid-architectural {
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .font-display-tight {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.04em;
+      line-height: 0.94;
+    }
+
+    /* Braun / Teenage Engineering Hardware Range Faders */
+    input[type="range"].hardware-fader {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 28px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"].hardware-fader:focus {
+      outline: none;
+    }
+
+    input[type="range"].hardware-fader::-webkit-slider-runnable-track {
+      height: 2px;
+      background: var(--knob-track);
+      border-radius: 0;
+    }
+
+    input[type="range"].hardware-fader::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 24px;
+      margin-top: -11px;
+      background: var(--text-primary);
+      border: 1px solid var(--bg-primary);
+      box-shadow: inset 0 5px 0 0 var(--vermilion);
+      border-radius: 1px;
+      transition: transform 0.08s ease;
+    }
+
+    input[type="range"].hardware-fader::-webkit-slider-thumb:hover {
+      transform: scaleY(1.06);
+    }
+
+    input[type="range"].hardware-fader::-moz-range-track {
+      height: 2px;
+      background: var(--knob-track);
+      border-radius: 0;
+    }
+
+    input[type="range"].hardware-fader::-moz-range-thumb {
+      width: 14px;
+      height: 24px;
+      background: var(--text-primary);
+      border: 1px solid var(--bg-primary);
+      box-shadow: inset 0 5px 0 0 var(--vermilion);
+      border-radius: 1px;
+    }
+
+    /* Tactile Pill Switch */
+    .hw-btn {
+      border: 1px solid var(--border-hairline);
+      background: transparent;
+      color: var(--text-primary);
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+    }
+
+    .hw-btn:hover {
+      border-color: var(--text-primary);
+    }
+
+    .hw-btn:active {
+      transform: translateY(1px);
+    }
+
+    .hw-btn.is-active {
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      border-color: var(--text-primary);
+    }
+
+    .hw-btn-accent {
+      background: var(--vermilion);
+      color: #F3F2EE;
+      border: 1px solid var(--vermilion);
+    }
+
+    .hw-btn-accent:hover {
+      filter: brightness(0.92);
+    }
+
+    /* Drawer & Modal Transitions */
+    .drawer-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .drawer-backdrop.is-open .drawer-panel {
+      transform: translateX(0);
+    }
+
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      transform: translateY(10px) scale(0.99);
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-backdrop.is-open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Subtle Ledger Row Hover */
+    .ledger-row {
+      transition: background-color 0.15s ease;
+    }
+
+    .ledger-row:hover {
+      background-color: var(--bg-surface);
+    }
+
+    .ledger-row:hover .row-arrow {
+      transform: translateX(4px);
+      color: var(--vermilion);
+    }
+
+    .row-arrow {
+      transition: transform 0.16s ease, color 0.16s ease;
+    }
+
+    /* Blinking telemetry indicator */
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.28; }
+    }
+    .telemetry-pulse {
+      animation: pulse-dot 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       1. TOP TELEMETRY NAVIGATION BAR
+       ========================================================= -->
+  <header class="sticky top-0 z-40 border-b hairline backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-primary) 88%, transparent);">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+      <!-- Brand Identifier -->
+      <a href="#top" class="flex items-center gap-3 group" data-click>
+        <span class="inline-flex items-center justify-center w-6 h-6 border hairline-strong font-mono text-[10px] font-bold tracking-tighter group-hover:border-vermilion transition-colors">
+          M
+        </span>
+        <span class="font-mono text-xs sm:text-[13px] font-semibold tracking-wider uppercase">
+          M-SPACE CORP. <span class="text-slate font-normal hidden sm:inline">// STUDIO</span>
+        </span>
+        <span class="hidden md:inline-flex items-center gap-1.5 ml-2 pl-3 border-l hairline font-mono text-[10px] text-slate uppercase">
+          <span class="w-1.5 h-1.5 rounded-full bg-vermilion telemetry-pulse"></span>
+          SYS.ONLINE
+        </span>
+      </a>
+
+      <!-- Quick-Jump Index Links (Desktop) -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-6 font-mono text-[11px] uppercase tracking-wider text-slate">
+        <a href="#topography" class="hover:text-ink transition-colors" data-click>01. TOPOGRAPHY</a>
+        <a href="#simulator" class="hover:text-ink transition-colors" data-click>02. MS-01 SIM</a>
+        <a href="#ecosystem" class="hover:text-ink transition-colors" data-click>03. ECOSYSTEM</a>
+        <a href="#dossier" class="hover:text-ink transition-colors" data-click>04. PRINCIPAL</a>
+      </nav>
+
+      <!-- Live Telemetry Controls -->
+      <div class="flex items-center gap-2 sm:gap-3 font-mono text-[11px]">
+        <!-- Bogor / Jakarta WIB Clock -->
+        <div class="hidden sm:flex items-center gap-2 px-2.5 py-1 border hairline bg-surface" title="Bogor / Jakarta Local Time (UTC+7)">
+          <span class="text-[10px] text-slate uppercase">BGR // WIB</span>
+          <span id="wib-clock" class="font-semibold tabular-nums">--:--:--</span>
+        </div>
+
+        <!-- Tactile Sound Toggle -->
+        <button id="sound-toggle" type="button" class="hw-btn px-2.5 py-1 uppercase tracking-wider flex items-center gap-1.5" aria-pressed="true" data-click>
+          <span id="sound-led" class="w-1.5 h-1.5 rounded-full bg-vermilion"></span>
+          <span id="sound-label">SOUND: ON</span>
+        </button>
+
+        <!-- Paper / Obsidian Theme Switcher -->
+        <button id="theme-toggle" type="button" class="hw-btn px-2.5 py-1 uppercase tracking-wider flex items-center gap-1.5" aria-label="Toggle Paper or Obsidian theme" data-click>
+          <span id="theme-swatch" class="w-2.5 h-2.5 border hairline-strong inline-block" style="background: var(--text-primary);"></span>
+          <span id="theme-label">PAPER</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Quick-Jump Bar -->
+    <div class="lg:hidden border-t hairline px-4 py-1.5 flex items-center justify-between gap-3 overflow-x-auto font-mono text-[10px] uppercase tracking-wider text-slate">
+      <a href="#topography" class="whitespace-nowrap hover:text-ink" data-click>01/TOPOGRAPHY</a>
+      <a href="#simulator" class="whitespace-nowrap hover:text-ink" data-click>02/MS-01</a>
+      <a href="#ecosystem" class="whitespace-nowrap hover:text-ink" data-click>03/SYSTEMS</a>
+      <a href="#dossier" class="whitespace-nowrap hover:text-ink" data-click>04/PRINCIPAL</a>
+      <span id="wib-clock-mobile" class="sm:hidden whitespace-nowrap text-ink font-semibold tabular-nums">--:-- WIB</span>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+
+    <!-- =========================================================
+         2. HERO & INTERACTIVE KINETIC TOPOGRAPHY CANVAS
+         ========================================================= -->
+    <section id="topography" class="border-b hairline">
+      <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left Monumental Editorial Column -->
+        <div class="lg:col-span-7 px-4 sm:px-6 lg:px-10 py-10 sm:py-14 lg:py-20 flex flex-col justify-between border-b lg:border-b-0 lg:border-r hairline bg-grid-architectural">
+          <div>
+            <div class="flex flex-wrap items-center gap-3 mb-8 font-mono text-[11px] uppercase tracking-widest text-slate">
+              <span class="px-2 py-0.5 border hairline text-ink font-medium">DOC // M-SPACE-00</span>
+              <span>BOGOR, INDONESIA</span>
+              <span>•</span>
+              <span>6.5971° S, 106.8060° E</span>
+            </div>
+
+            <h1 class="font-display-tight text-4xl sm:text-6xl xl:text-[4.65rem] font-bold uppercase text-ink max-w-3xl">
+              PRECISION DIGITAL SYSTEMS &amp; LOCAL AI ARCHITECTURE.
+            </h1>
+
+            <p class="mt-6 sm:mt-8 text-base sm:text-lg text-slate max-w-2xl leading-relaxed">
+              Independent software engineering &amp; digital product studio led by <strong class="text-ink font-medium">Maulana Ahmad Khairunnas (Lana)</strong>. We architect deterministic full-stack web platforms, civic &amp; EdTech infrastructure, and privacy-first local LLM workflows running natively on edge hardware.
+            </p>
+          </div>
+
+          <!-- Action Row & Studio Spec Strip -->
+          <div class="mt-10 sm:mt-14 pt-8 border-t hairline flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="#ecosystem" class="hw-btn is-active px-5 py-3 font-mono text-xs uppercase tracking-wider inline-flex items-center gap-2.5" data-click>
+                <span>EXPLORE 07 SYSTEMS</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <button type="button" id="open-collab-hero" class="hw-btn px-5 py-3 font-mono text-xs uppercase tracking-wider inline-flex items-center gap-2" data-click>
+                <span class="w-2 h-2 bg-vermilion inline-block"></span>
+                <span>INITIATE BRIEF</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-5 font-mono text-[11px]">
+              <div>
+                <div class="text-slate text-[10px] uppercase">DEPLOYED</div>
+                <div class="text-ink font-semibold text-sm mt-0.5">07 UNITS</div>
+              </div>
+              <div>
+                <div class="text-slate text-[10px] uppercase">RUNTIME</div>
+                <div class="text-ink font-semibold text-sm mt-0.5">LARAVEL / OLLAMA</div>
+              </div>
+              <div>
+                <div class="text-slate text-[10px] uppercase">STATUS</div>
+                <div class="text-vermilion font-semibold text-sm mt-0.5">ACCEPTING</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Kinetic Topography Canvas -->
+        <div class="lg:col-span-5 relative flex flex-col min-h-[360px] sm:min-h-[440px] lg:min-h-[580px]" style="background-color: var(--canvas-bg);">
+          <!-- Top Canvas Telemetry Header -->
+          <div class="px-4 sm:px-5 py-3 border-b hairline flex items-center justify-between font-mono text-[11px] uppercase tracking-wider z-10">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-vermilion"></span>
+              <span class="font-semibold">FIELD // KINETIC TOPOGRAPHY</span>
+            </div>
+            <div class="text-slate tabular-nums">
+              X: <span id="cursor-x" class="text-ink font-semibold">0.500</span>
+              <span class="mx-1.5 opacity-40">/</span>
+              Y: <span id="cursor-y" class="text-ink font-semibold">0.500</span>
+            </div>
+          </div>
+
+          <!-- Canvas Container -->
+          <div class="relative flex-1 w-full h-full overflow-hidden">
+            <canvas id="topo-canvas" class="block w-full h-full cursor-crosshair touch-none"></canvas>
+
+            <!-- Crosshair HUD Overlay -->
+            <div class="pointer-events-none absolute bottom-3 left-4 right-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-slate">
+              <span>WAVEFIELD DEFORMATION: <span id="field-force" class="text-ink">IDLE</span></span>
+              <span>60FPS // HARDWARE ACCEL</span>
+            </div>
+          </div>
+
+          <!-- Bottom Calibration Strip -->
+          <div class="px-4 sm:px-5 py-2.5 border-t hairline flex items-center justify-between font-mono text-[10px] uppercase text-slate">
+            <span>MOVE CURSOR OR TOUCH TO PERTURB CONTOUR MESH</span>
+            <button id="reset-topo" type="button" class="hover:text-vermilion underline underline-offset-4" data-click>RECALIBRATE</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. INTERACTIVE M-SPACE FINANCIAL & OLLAMA SIMULATOR (UNIT // MS-01)
+         ========================================================= -->
+    <section id="simulator" class="border-b hairline">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b hairline">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-widest text-vermilion font-semibold mb-2">
+              UNIT // MS-01 — HARDWARE CONSOLE SIMULATION
+            </div>
+            <h2 class="font-display-tight text-3xl sm:text-5xl font-bold uppercase">
+              M-SPACE FINANCIAL &amp; OLLAMA ENGINE
+            </h2>
+          </div>
+          <p class="text-sm text-slate max-w-md font-sans leading-relaxed">
+            Interactive telemetry preview of <strong class="text-ink font-medium">M-Space</strong> — our AI-powered business calculator &amp; financial planner engineered with <span class="font-mono text-xs text-ink">Laravel + Tailwind CSS + Local Ollama</span>.
+          </p>
+        </div>
+
+        <!-- Hardware Console Chassis -->
+        <div class="mt-8 border hairline-strong" style="background-color: var(--bg-elevated);">
+          <!-- Console Top Instrument Strip -->
+          <div class="px-4 sm:px-6 py-3 border-b hairline flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-wider">
+            <div class="flex items-center gap-3">
+              <span class="px-2 py-0.5 bg-ink text-paper font-semibold">MS-01</span>
+              <span class="text-slate">RUNWAY &amp; BURN-RATE SYNTHESIZER</span>
+            </div>
+            <div class="flex items-center gap-4 text-slate">
+              <span>ENGINE: <strong id="sim-engine-readout" class="text-ink">OLLAMA / LLAMA-3.2 3B</strong></span>
+              <span class="hidden sm:inline">CURRENCY: <strong class="text-ink">IDR (RP)</strong></span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Left Control Deck: Faders & Model Selector -->
+            <div class="lg:col-span-5 p-5 sm:p-7 border-b lg:border-b-0 lg:border-r hairline flex flex-col justify-between gap-8">
+              <div class="space-y-7">
+                <!-- Fader 1: Initial Capital -->
+                <div>
+                  <div class="flex items-baseline justify-between mb-2">
+                    <label for="fader-capital" class="font-mono text-xs uppercase tracking-wider font-semibold">
+                      01 / INITIAL CAPITAL (IDR)
+                    </label>
+                    <span id="val-capital" class="font-mono text-sm sm:text-base font-bold text-vermilion tabular-nums">
+                      Rp 250.000.000
+                    </span>
+                  </div>
+                  <input id="fader-capital" type="range" min="25000000" max="1000000000" step="5000000" value="250000000" class="hardware-fader" />
+                  <div class="flex justify-between font-mono text-[10px] text-slate mt-1">
+                    <span>Rp 25M</span>
+                    <span>Rp 250M</span>
+                    <span>Rp 500M</span>
+                    <span>Rp 1.000M</span>
+                  </div>
+                </div>
+
+                <!-- Fader 2: Monthly OPEX -->
+                <div>
+                  <div class="flex items-baseline justify-between mb-2">
+                    <label for="fader-opex" class="font-mono text-xs uppercase tracking-wider font-semibold">
+                      02 / MONTHLY OPEX BURN (IDR)
+                    </label>
+                    <span id="val-opex" class="font-mono text-sm sm:text-base font-bold text-ink tabular-nums">
+                      Rp 22.000.000
+                    </span>
+                  </div>
+                  <input id="fader-opex" type="range" min="5000000" max="120000000" step="1000000" value="22000000" class="hardware-fader" />
+                  <div class="flex justify-between font-mono text-[10px] text-slate mt-1">
+                    <span>Rp 5M/MO</span>
+                    <span>Rp 40M/MO</span>
+                    <span>Rp 80M/MO</span>
+                    <span>Rp 120M/MO</span>
+                  </div>
+                </div>
+
+                <!-- Local Ollama Model Selector Pills -->
+                <div>
+                  <div class="font-mono text-xs uppercase tracking-wider font-semibold mb-3">
+                    03 / LOCAL OLLAMA INFERENCE MODEL
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" role="radiogroup" aria-label="Ollama Model Selection">
+                    <button type="button" class="model-pill hw-btn is-active px-3 py-2.5 font-mono text-[11px] uppercase text-left flex flex-col gap-0.5" data-model="llama32" data-click>
+                      <span class="font-bold">Llama-3.2 3B</span>
+                      <span class="text-[9px] opacity-75">FAST // 1.9GB VRAM</span>
+                    </button>
+                    <button type="button" class="model-pill hw-btn px-3 py-2.5 font-mono text-[11px] uppercase text-left flex flex-col gap-0.5" data-model="qwen25" data-click>
+                      <span class="font-bold">Qwen-2.5 7B</span>
+                      <span class="text-[9px] opacity-75">QUANT // 4.7GB VRAM</span>
+                    </button>
+                    <button type="button" class="model-pill hw-btn px-3 py-2.5 font-mono text-[11px] uppercase text-left flex flex-col gap-0.5" data-model="mistral7b" data-click>
+                      <span class="font-bold">Mistral 7B</span>
+                      <span class="text-[9px] opacity-75">RISK // 4.1GB VRAM</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Preset Triggers -->
+              <div class="pt-5 border-t hairline flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-[10px] uppercase text-slate">SCENARIO PRESETS:</span>
+                <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+                  <button type="button" class="preset-btn hw-btn px-2 py-1 uppercase" data-cap="120000000" data-opex="18000000" data-click>SEED LEAN</button>
+                  <button type="button" class="preset-btn hw-btn px-2 py-1 uppercase" data-cap="450000000" data-opex="34000000" data-click>STUDIO SCALE</button>
+                  <button type="button" class="preset-btn hw-btn px-2 py-1 uppercase" data-cap="850000000" data-opex="55000000" data-click>ENTERPRISE</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Telemetry Readout: 12-Month SVG Curve & Executive Insight -->
+            <div class="lg:col-span-7 p-5 sm:p-7 flex flex-col justify-between gap-6">
+              <!-- KPI Strip -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="p-3 border hairline bg-paper">
+                  <div class="font-mono text-[10px] uppercase text-slate">RUNWAY HORIZON</div>
+                  <div id="kpi-runway" class="font-mono text-xl font-bold mt-1 tabular-nums">11.4 MO</div>
+                </div>
+                <div class="p-3 border hairline bg-paper">
+                  <div class="font-mono text-[10px] uppercase text-slate">M12 BALANCE</div>
+                  <div id="kpi-m12" class="font-mono text-xl font-bold mt-1 tabular-nums">-Rp 14M</div>
+                </div>
+                <div class="p-3 border hairline bg-paper">
+                  <div class="font-mono text-[10px] uppercase text-slate">EFFICIENCY INDEX</div>
+                  <div id="kpi-score" class="font-mono text-xl font-bold mt-1 tabular-nums text-vermilion">74 / 100</div>
+                </div>
+                <div class="p-3 border hairline bg-paper">
+                  <div class="font-mono text-[10px] uppercase text-slate">MODEL LATENCY</div>
+                  <div id="kpi-latency" class="font-mono text-xl font-bold mt-1 tabular-nums">142 ms</div>
+                </div>
+              </div>
+
+              <!-- 12-Month Cash-Flow SVG Schematic -->
+              <div class="border hairline p-4 bg-paper">
+                <div class="flex items-center justify-between font-mono text-[10px] uppercase text-slate mb-3">
+                  <span>12-MONTH CASH-FLOW &amp; RUNWAY PROJECTION CURVE</span>
+                  <span class="flex items-center gap-3">
+                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-0.5 bg-vermilion inline-block"></span> NET LIQUIDITY</span>
+                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-0.5 bg-ink inline-block opacity-40"></span> ZERO FLOOR</span>
+                  </span>
+                </div>
+                <div class="w-full overflow-hidden">
+                  <svg id="cashflow-svg" viewBox="0 0 680 220" class="w-full h-auto block" role="img" aria-label="12-month cash flow projection SVG chart">
+                    <!-- Dynamic SVG rendered by JS -->
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Local Ollama Executive Feasibility Insight -->
+              <div class="border hairline p-4 sm:p-5 bg-surface">
+                <div class="flex items-center justify-between gap-2 mb-2 font-mono text-[10px] uppercase tracking-wider">
+                  <span class="flex items-center gap-2 font-semibold text-ink">
+                    <span class="w-1.5 h-1.5 bg-vermilion inline-block"></span>
+                    EXECUTIVE FEASIBILITY BRIEF // LOCAL OLLAMA SYNTHESIS
+                  </span>
+                  <span id="insight-badge" class="px-2 py-0.5 border hairline font-semibold">STATUS: NOMINAL</span>
+                </div>
+                <p id="insight-text" class="text-sm text-ink leading-relaxed font-sans"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. REAL ECOSYSTEM INDEX & SLIDE-OVER BLUEPRINT DRAWER
+         ========================================================= -->
+    <section id="ecosystem" class="border-b hairline">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b hairline">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-widest text-vermilion font-semibold mb-2">
+              INDEX // 01–07 — ENGINEERED INFRASTRUCTURE
+            </div>
+            <h2 class="font-display-tight text-3xl sm:text-5xl font-bold uppercase">
+              PRODUCTION ECOSYSTEM LEDGER
+            </h2>
+          </div>
+          <div class="font-mono text-xs text-slate uppercase">
+            SELECT ANY ROW TO OPEN SYSTEM BLUEPRINT DRAWER
+          </div>
+        </div>
+
+        <!-- Architectural Index Table -->
+        <div class="mt-6 border-t border-b hairline divide-y hairline" id="ecosystem-list" role="list">
+          <!-- Populated cleanly via JS from verified project dataset -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. STUDIO PRINCIPAL DOSSIER & TECH STACK MATRIX
+         ========================================================= -->
+    <section id="dossier" class="border-b hairline">
+      <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left Principal Engineer Dossier -->
+        <div class="lg:col-span-6 px-4 sm:px-6 lg:px-10 py-12 sm:py-16 border-b lg:border-b-0 lg:border-r hairline">
+          <div class="font-mono text-[11px] uppercase tracking-widest text-vermilion font-semibold mb-2">
+            DOSSIER // PRINCIPAL ARCHITECT
+          </div>
+          <h2 class="font-display-tight text-3xl sm:text-5xl font-bold uppercase mb-8">
+            MAULANA AHMAD KHAIRUNNAS
+          </h2>
+
+          <!-- Hardware ID Card -->
+          <div class="border hairline-strong p-5 sm:p-6" style="background-color: var(--bg-elevated);">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b hairline font-mono text-xs">
+              <span class="font-bold uppercase tracking-wider">IDENT // LANA</span>
+              <span class="px-2 py-0.5 border hairline text-[10px] uppercase">NIM: 260558302023</span>
+            </div>
+
+            <dl class="divide-y hairline font-mono text-xs sm:text-[13px] mt-2">
+              <div class="py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                <dt class="text-slate uppercase">FULL NAME</dt>
+                <dd class="sm:col-span-2 font-semibold">Maulana Ahmad Khairunnas (Lana)</dd>
+              </div>
+              <div class="py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                <dt class="text-slate uppercase">ROLE</dt>
+                <dd class="sm:col-span-2 font-semibold">Full-Stack Web Developer, Local AI Integrator &amp; Peer IT Presenter</dd>
+              </div>
+              <div class="py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                <dt class="text-slate uppercase">PROGRAM</dt>
+                <dd class="sm:col-span-2">Teknologi Rekayasa Perangkat Lunak (TRPL) — Class TRPL-1A</dd>
+              </div>
+              <div class="py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                <dt class="text-slate uppercase">INSTITUTION</dt>
+                <dd class="sm:col-span-2">Politeknik IDN Bogor</dd>
+              </div>
+              <div class="py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                <dt class="text-slate uppercase">STUDENT ID</dt>
+                <dd class="sm:col-span-2 font-semibold text-vermilion">260558302023</dd>
+              </div>
+            </dl>
+
+            <!-- Verified Links Grid -->
+            <div class="mt-6 pt-5 border-t hairline">
+              <div class="font-mono text-[10px] uppercase tracking-widest text-slate mb-3">
+                VERIFIED CHANNELS &amp; CODE REPOSITORIES
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-xs">
+                <a href="https://github.com/lankep1745" target="_blank" rel="noopener noreferrer" class="hw-btn px-3 py-2.5 flex items-center justify-between" data-click>
+                  <span>GITHUB PRIMARY</span>
+                  <span class="text-slate text-[10px]">lankep1745 ↗</span>
+                </a>
+                <a href="https://github.com/maulana-ahmad123" target="_blank" rel="noopener noreferrer" class="hw-btn px-3 py-2.5 flex items-center justify-between" data-click>
+                  <span>GITHUB SECONDARY</span>
+                  <span class="text-slate text-[10px]">maulana-ahmad123 ↗</span>
+                </a>
+                <a href="https://linkedin.com/in/maulana-khairunnas" target="_blank" rel="noopener noreferrer" class="hw-btn px-3 py-2.5 flex items-center justify-between" data-click>
+                  <span>LINKEDIN</span>
+                  <span class="text-slate text-[10px]">maulana-khairunnas ↗</span>
+                </a>
+                <a href="https://youtube.com/@Cyberman-L19" target="_blank" rel="noopener noreferrer" class="hw-btn px-3 py-2.5 flex items-center justify-between" data-click>
+                  <span>YOUTUBE</span>
+                  <span class="text-slate text-[10px]">@Cyberman-L19 ↗</span>
+                </a>
+                <a href="https://instagram.com/san_trinaum17" target="_blank" rel="noopener noreferrer" class="hw-btn px-3 py-2.5 flex items-center justify-between sm:col-span-2" data-click>
+                  <span>INSTAGRAM</span>
+                  <span class="text-slate text-[10px]">@san_trinaum17 ↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Tech Stack Matrix & Collaboration CTA -->
+        <div class="lg:col-span-6 px-4 sm:px-6 lg:px-10 py-12 sm:py-16 flex flex-col justify-between bg-grid-architectural">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-widest text-vermilion font-semibold mb-2">
+              MATRIX // STACK &amp; WORKFLOW
+            </div>
+            <h3 class="font-display-tight text-2xl sm:text-4xl font-bold uppercase mb-6">
+              FULL-STACK &amp; LOCAL LLM PIPELINE
+            </h3>
+            <p class="text-sm sm:text-base text-slate leading-relaxed mb-8">
+              Every M-SPACE CORP. deliverable is engineered for deterministic uptime, zero-bloat UI responsiveness, and sovereign data execution — bridging enterprise PHP/Laravel backends, reactive interfaces, and local macOS Ollama inference.
+            </p>
+
+            <!-- Architectural Matrix -->
+            <div class="border hairline-strong divide-y hairline" style="background-color: var(--bg-elevated);">
+              <div class="p-4 grid grid-cols-12 gap-3 items-start">
+                <div class="col-span-4 font-mono text-[11px] uppercase text-slate">CORE BACKEND</div>
+                <div class="col-span-8 flex flex-wrap gap-1.5 font-mono text-xs">
+                  <span class="px-2 py-0.5 border hairline">Laravel</span>
+                  <span class="px-2 py-0.5 border hairline">Livewire</span>
+                  <span class="px-2 py-0.5 border hairline">PHP</span>
+                  <span class="px-2 py-0.5 border hairline">MySQL</span>
+                  <span class="px-2 py-0.5 border hairline">Node.js</span>
+                </div>
+              </div>
+              <div class="p-4 grid grid-cols-12 gap-3 items-start">
+                <div class="col-span-4 font-mono text-[11px] uppercase text-slate">INTERFACE &amp; 3D</div>
+                <div class="col-span-8 flex flex-wrap gap-1.5 font-mono text-xs">
+                  <span class="px-2 py-0.5 border hairline">React</span>
+                  <span class="px-2 py-0.5 border hairline">Tailwind CSS</span>
+                  <span class="px-2 py-0.5 border hairline">Three.js / WebGL</span>
+                  <span class="px-2 py-0.5 border hairline">HTML5 Canvas</span>
+                </div>
+              </div>
+              <div class="p-4 grid grid-cols-12 gap-3 items-start">
+                <div class="col-span-4 font-mono text-[11px] uppercase text-slate">LOCAL AI &amp; OS</div>
+                <div class="col-span-8 flex flex-wrap gap-1.5 font-mono text-xs">
+                  <span class="px-2 py-0.5 border hairline bg-ink text-paper">Ollama on macOS</span>
+                  <span class="px-2 py-0.5 border hairline">Python</span>
+                  <span class="px-2 py-0.5 border hairline">Local TTS</span>
+                  <span class="px-2 py-0.5 border hairline">AppleScript</span>
+                </div>
+              </div>
+              <div class="p-4 grid grid-cols-12 gap-3 items-start">
+                <div class="col-span-4 font-mono text-[11px] uppercase text-slate">FINTECH &amp; AUTH</div>
+                <div class="col-span-8 flex flex-wrap gap-1.5 font-mono text-xs">
+                  <span class="px-2 py-0.5 border hairline">QRIS Payment Gateway</span>
+                  <span class="px-2 py-0.5 border hairline">Multi-Role RBAC</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Direct Collaboration CTA Block -->
+          <div class="mt-8 p-6 border hairline-strong flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="background-color: var(--bg-surface);">
+            <div>
+              <div class="font-mono text-[10px] uppercase tracking-widest text-vermilion font-semibold">
+                DIRECT DISPATCH // STUDIO INTAKE
+              </div>
+              <div class="font-display text-xl font-bold uppercase mt-1">
+                COMMISSION A SYSTEM OR TECHNICAL TALK
+              </div>
+              <p class="text-xs text-slate mt-1">
+                Available for full-stack builds, local AI integration, and peer IT presentations.
+              </p>
+            </div>
+            <button type="button" id="open-collab-dossier" class="hw-btn-accent px-5 py-3 font-mono text-xs uppercase tracking-wider font-semibold whitespace-nowrap" data-click>
+              OPEN BRIEF MODAL →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="py-8 px-4 sm:px-6 lg:px-10 max-w-[1440px] w-full mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-[11px] uppercase text-slate">
+    <div class="flex flex-wrap items-center gap-3">
+      <span class="text-ink font-semibold">M-SPACE CORP.</span>
+      <span>//</span>
+      <span>LED BY MAULANA AHMAD KHAIRUNNAS (LANA)</span>
+      <span>//</span>
+      <span>POLITEKNIK IDN BOGOR</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span>SINGLE-FILE ARCHITECTURE</span>
+      <span>•</span>
+      <span id="footer-year">© 2026</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       SLIDE-OVER SYSTEM BLUEPRINT DRAWER
+       ========================================================= -->
+  <div id="blueprint-drawer" class="drawer-backdrop fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-[2px]" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-panel w-full max-w-2xl h-full border-l hairline-strong overflow-y-auto flex flex-col justify-between" style="background-color: var(--bg-primary);">
+      <div>
+        <!-- Drawer Header -->
+        <div class="sticky top-0 z-10 px-6 py-4 border-b hairline flex items-center justify-between" style="background-color: var(--bg-primary);">
+          <div class="flex items-center gap-3 font-mono text-xs">
+            <span id="drawer-index" class="px-2 py-0.5 bg-vermilion text-white font-bold">SYS-01</span>
+            <span class="text-slate uppercase tracking-wider">SYSTEM BLUEPRINT SPECIFICATION</span>
+          </div>
+          <button id="close-drawer" type="button" class="hw-btn px-3 py-1 font-mono text-xs uppercase" data-click>
+            ESC / CLOSE ✕
+          </button>
+        </div>
+
+        <!-- Drawer Body -->
+        <div class="p-6 sm:p-8 space-y-7">
+          <div>
+            <div id="drawer-category" class="font-mono text-[11px] uppercase tracking-widest text-vermilion font-semibold mb-2"></div>
+            <h3 id="drawer-title" class="font-display-tight text-3xl sm:text-4xl font-bold uppercase"></h3>
+          </div>
+
+          <!-- Core Stack Tags -->
+          <div>
+            <div class="font-mono text-[10px] uppercase tracking-widest text-slate mb-2">CORE STACK</div>
+            <div id="drawer-stack" class="flex flex-wrap gap-2 font-mono text-xs"></div>
+          </div>
+
+          <!-- Real-World Problem -->
+          <div class="p-4 border hairline bg-surface">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-slate mb-1.5">01 // REAL-WORLD PROBLEM</div>
+            <p id="drawer-problem" class="text-sm leading-relaxed"></p>
+          </div>
+
+          <!-- System Architecture -->
+          <div>
+            <div class="font-mono text-[10px] uppercase tracking-widest text-slate mb-1.5">02 // SYSTEM ARCHITECTURE</div>
+            <p id="drawer-architecture" class="text-sm text-slate leading-relaxed"></p>
+          </div>
+
+          <!-- Technical Execution Details -->
+          <div>
+            <div class="font-mono text-[10px] uppercase tracking-widest text-slate mb-2">03 // TECHNICAL EXECUTION DETAILS</div>
+            <ul id="drawer-execution" class="space-y-2.5 text-sm"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Footer CTA -->
+      <div class="sticky bottom-0 px-6 py-4 border-t hairline flex flex-wrap items-center justify-between gap-3" style="background-color: var(--bg-elevated);">
+        <span class="font-mono text-[10px] uppercase text-slate">VERIFIED REPOSITORY ACCESS</span>
+        <a id="drawer-repo-link" href="https://github.com/lankep1745" target="_blank" rel="noopener noreferrer" class="hw-btn-accent px-5 py-2.5 font-mono text-xs uppercase tracking-wider font-semibold inline-flex items-center gap-2" data-click>
+          <span>INSPECT SOURCE CODE ON GITHUB</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       COLLABORATION BRIEF MODAL
+       ========================================================= -->
+  <div id="collab-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-[2px]" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel w-full max-w-lg border hairline-strong p-6 sm:p-8" style="background-color: var(--bg-primary);">
+      <div class="flex items-center justify-between pb-4 border-b hairline">
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-widest text-vermilion font-semibold">DISPATCH // M-SPACE CORP.</div>
+          <h3 id="modal-title" class="font-display text-2xl font-bold uppercase mt-0.5">COLLABORATION BRIEF</h3>
+        </div>
+        <button id="close-modal" type="button" class="hw-btn px-2.5 py-1 font-mono text-xs uppercase" data-click>✕</button>
+      </div>
+
+      <form id="collab-form" class="mt-5 space-y-4">
+        <div>
+          <label for="brief-name" class="block font-mono text-[11px] uppercase tracking-wider mb-1.5">YOUR NAME / ORGANIZATION</label>
+          <input id="brief-name" type="text" required placeholder="e.g. PT Karya Digital / Ahmad" class="w-full px-3 py-2.5 border hairline bg-transparent font-sans text-sm focus:outline-none focus:border-ink" />
+        </div>
+        <div>
+          <label for="brief-scope" class="block font-mono text-[11px] uppercase tracking-wider mb-1.5">ENGAGEMENT TRACK</label>
+          <select id="brief-scope" class="w-full px-3 py-2.5 border hairline bg-paper font-mono text-xs uppercase focus:outline-none focus:border-ink">
+            <option value="Full-Stack Web Platform (Laravel / React)">Full-Stack Web Platform (Laravel / React)</option>
+            <option value="Local AI & Ollama Integration">Local AI &amp; Ollama Integration</option>
+            <option value="Interactive 3D / WebGL Experience">Interactive 3D / WebGL Experience</option>
+            <option value="Peer IT Presentation / Workshop">Peer IT Presentation / Workshop</option>
+          </select>
+        </div>
+        <div>
+          <label for="brief-notes" class="block font-mono text-[11px] uppercase tracking-wider mb-1.5">TECHNICAL OBJECTIVES</label>
+          <textarea id="brief-notes" rows="3" required placeholder="Outline system requirements, target users, or timeline..." class="w-full px-3 py-2.5 border hairline bg-transparent font-sans text-sm focus:outline-none focus:border-ink"></textarea>
+        </div>
+
+        <div id="brief-feedback" class="hidden p-3 border hairline font-mono text-xs text-vermilion bg-surface"></div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+          <div class="font-mono text-[10px] text-slate uppercase">
+            DIRECT: <a href="https://linkedin.com/in/maulana-khairunnas" target="_blank" rel="noopener noreferrer" class="underline hover:text-ink">LINKEDIN ↗</a>
+          </div>
+          <button type="submit" class="hw-btn-accent px-5 py-2.5 font-mono text-xs uppercase tracking-wider font-semibold" data-click>
+            COMPILE &amp; COPY BRIEF →
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION JAVASCRIPT (VANILLA ES6+)
+       ========================================================= -->
+  <script>
+    (() => {
+      'use strict';
+
+      /* -------------------------------------------------------
+         1. TACTILE WEB AUDIO API SOUND ENGINE
+         ------------------------------------------------------- */
+      class TactileSoundEngine {
+        constructor() {
+          this.enabled = true;
+          this.ctx = null;
+          this.lastTickAt = 0;
+        }
+
+        ensureContext() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) {
+              this.ctx = new AudioCtx();
+            }
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        }
+
+        playClick(pitch = 1250, duration = 0.022, gainPeak = 0.075) {
+          if (!this.enabled) return;
+          this.ensureContext();
+          if (!this.ctx) return;
+
+          const now = this.ctx.currentTime;
+
+          // Crisp mechanical switch transient
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(pitch, now);
+          osc.frequency.exponentialRampToValueAtTime(240, now + duration);
+
+          gain.gain.setValueAtTime(gainPeak, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration);
+        }
+
+        playFaderTick() {
+          const perfNow = performance.now();
+          if (perfNow - this.lastTickAt < 38) return;
+          this.lastTickAt = perfNow;
+          this.playClick(1750, 0.014, 0.04);
+        }
+
+        playDrawerOpen() {
+          this.playClick(920, 0.032, 0.07);
+        }
+      }
+
+      const sound = new TactileSoundEngine();
+
+      const soundToggleBtn = document.getElementById('sound-toggle');
+      const soundLabel = document.getElementById('sound-label');
+      const soundLed = document.getElementById('sound-led');
+
+      soundToggleBtn.addEventListener('click', () => {
+        sound.enabled = !sound.enabled;
+        soundToggleBtn.setAttribute('aria-pressed', String(sound.enabled));
+        soundLabel.textContent = sound.enabled ? 'SOUND: ON' : 'SOUND: OFF';
+        soundLed.style.opacity = sound.enabled ? '1' : '0.25';
+        if (sound.enabled) sound.playClick(1400, 0.024, 0.08);
+      });
+
+      document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('[data-click]');
+        if (trigger && trigger.id !== 'sound-toggle') {
+          sound.playClick();
+        }
+      });
+
+      /* -------------------------------------------------------
+         2. PAPER / OBSIDIAN THEME TOGGLE
+         ------------------------------------------------------- */
+      const rootEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+
+      function applyTheme(theme) {
+        rootEl.setAttribute('data-theme', theme);
+        themeLabel.textContent = theme.toUpperCase();
+        try {
+          localStorage.setItem('mspace-theme', theme);
+        } catch (_) {}
+      }
+
+      try {
+        const savedTheme = localStorage.getItem('mspace-theme');
+        if (savedTheme === 'obsidian' || savedTheme === 'paper') {
+          applyTheme(savedTheme);
+        }
+      } catch (_) {}
+
+      themeToggleBtn.addEventListener('click', () => {
+        const next = rootEl.getAttribute('data-theme') === 'paper' ? 'obsidian' : 'paper';
+        applyTheme(next);
+      });
+
+      /* -------------------------------------------------------
+         3. LIVE BOGOR / JAKARTA (WIB) DIGITAL CLOCK
+         ------------------------------------------------------- */
+      const clockDesktop = document.getElementById('wib-clock');
+      const clockMobile = document.getElementById('wib-clock-mobile');
+      const footerYear = document.getElementById('footer-year');
+
+      function updateWIBClock() {
+        const now = new Date();
+        const formatter = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Jakarta',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false,
+        });
+        const timeStr = formatter.format(now);
+        clockDesktop.textContent = timeStr;
+        clockMobile.textContent = `${timeStr.slice(0, 5)} WIB`;
+        footerYear.textContent = `© ${now.getFullYear()}`;
+      }
+      updateWIBClock();
+      setInterval(updateWIBClock, 1000);
+
+      /* -------------------------------------------------------
+         4. INTERACTIVE KINETIC TOPOGRAPHY CANVAS
+         ------------------------------------------------------- */
+      const canvas = document.getElementById('topo-canvas');
+      const ctx = canvas.getContext('2d');
+      const cursorXEl = document.getElementById('cursor-x');
+      const cursorYEl = document.getElementById('cursor-y');
+      const fieldForceEl = document.getElementById('field-force');
+      const resetTopoBtn = document.getElementById('reset-topo');
+
+      const topoState = {
+        width: 0,
+        height: 0,
+        dpr: Math.min(window.devicePixelRatio || 1, 2),
+        pointerX: 0.5,
+        pointerY: 0.5,
+        targetX: 0.5,
+        targetY: 0.5,
+        active: false,
+        energy: 0,
+        phase: 0,
+      };
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        topoState.width = rect.width;
+        topoState.height = rect.height;
+        canvas.width = Math.max(1, Math.floor(rect.width * topoState.dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * topoState.dpr));
+        ctx.setTransform(topoState.dpr, 0, 0, topoState.dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function updatePointer(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const nx = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        const ny = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+        topoState.targetX = nx;
+        topoState.targetY = ny;
+        topoState.active = true;
+        cursorXEl.textContent = nx.toFixed(3);
+        cursorYEl.textContent = ny.toFixed(3);
+      }
+
+      canvas.addEventListener('pointermove', (e) => updatePointer(e.clientX, e.clientY));
+      canvas.addEventListener('pointerdown', (e) => {
+        updatePointer(e.clientX, e.clientY);
+        topoState.energy = 1.35;
+        sound.playClick(1600, 0.018, 0.045);
+      });
+      canvas.addEventListener('pointerleave', () => {
+        topoState.active = false;
+      });
+
+      resetTopoBtn.addEventListener('click', () => {
+        topoState.targetX = 0.5;
+        topoState.targetY = 0.5;
+        topoState.energy = 0;
+        cursorXEl.textContent = '0.500';
+        cursorYEl.textContent = '0.500';
+      });
+
+      function renderTopography() {
+        const { width, height } = topoState;
+        if (width > 0 && height > 0) {
+          // Smooth spring interpolation
+          topoState.pointerX += (topoState.targetX - topoState.pointerX) * 0.12;
+          topoState.pointerY += (topoState.targetY - topoState.pointerY) * 0.12;
+          const targetEnergy = topoState.active ? 1 : 0.15;
+          topoState.energy += (targetEnergy - topoState.energy) * 0.06;
+          topoState.phase += 0.016;
+
+          fieldForceEl.textContent = topoState.active
+            ? `${Math.round(topoState.energy * 100)}% ENGAGED`
+            : 'AMBIENT';
+
+          const styles = getComputedStyle(rootEl);
+          const lineColor = styles.getPropertyValue('--canvas-line').trim();
+          const accentColor = styles.getPropertyValue('--canvas-accent').trim();
+
+          ctx.clearRect(0, 0, width, height);
+
+          const px = topoState.pointerX * width;
+          const py = topoState.pointerY * height;
+          const rows = 26;
+          const cols = 64;
+          const padY = 28;
+          const usableH = height - padY * 2;
+
+          for (let r = 0; r < rows; r++) {
+            const normR = r / (rows - 1);
+            const baseY = padY + normR * usableH;
+
+            ctx.beginPath();
+            const isHighlightBand = r === Math.round(topoState.pointerY * (rows - 1));
+            ctx.strokeStyle = isHighlightBand ? accentColor : lineColor;
+            ctx.lineWidth = isHighlightBand ? 1.6 : 1;
+
+            for (let c = 0; c <= cols; c++) {
+              const normC = c / cols;
+              const x = normC * width;
+
+              // Base architectural terrain harmonics
+              const harmonic =
+                Math.sin(normC * 6.2 + topoState.phase + r * 0.25) * 7 +
+                Math.cos(normC * 11.5 - topoState.phase * 0.7 + r * 0.4) * 3.5;
+
+              // Physical Gaussian radial deformation around cursor
+              const dx = x - px;
+              const dy = baseY - py;
+              const distSq = dx * dx + dy * dy;
+              const radius = 145;
+              const influence = Math.exp(-distSq / (2 * radius * radius));
+              const push = influence * 42 * topoState.energy * (dy >= 0 ? 1 : -1);
+              const ripple = influence * Math.sin(Math.sqrt(distSq) * 0.08 - topoState.phase * 3) * 6;
+
+              const y = baseY + harmonic + push + ripple;
+              if (c === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+
+          // Precision reticle at active cursor coordinate
+          ctx.save();
+          ctx.strokeStyle = accentColor;
+          ctx.lineWidth = 1;
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.moveTo(px, 0);
+          ctx.lineTo(px, height);
+          ctx.moveTo(0, py);
+          ctx.lineTo(width, py);
+          ctx.stroke();
+
+          ctx.setLineDash([]);
+          ctx.fillStyle = accentColor;
+          ctx.beginPath();
+          ctx.arc(px, py, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        requestAnimationFrame(renderTopography);
+      }
+      requestAnimationFrame(renderTopography);
+
+      /* -------------------------------------------------------
+         5. M-SPACE FINANCIAL & OLLAMA SIMULATOR (UNIT // MS-01)
+         ------------------------------------------------------- */
+      const faderCapital = document.getElementById('fader-capital');
+      const faderOpex = document.getElementById('fader-opex');
+      const valCapital = document.getElementById('val-capital');
+      const valOpex = document.getElementById('val-opex');
+      const kpiRunway = document.getElementById('kpi-runway');
+      const kpiM12 = document.getElementById('kpi-m12');
+      const kpiScore = document.getElementById('kpi-score');
+      const kpiLatency = document.getElementById('kpi-latency');
+      const engineReadout = document.getElementById('sim-engine-readout');
+      const cashflowSvg = document.getElementById('cashflow-svg');
+      const insightBadge = document.getElementById('insight-badge');
+      const insightText = document.getElementById('insight-text');
+
+      const MODEL_PROFILES = {
+        llama32: {
+          label: 'OLLAMA / LLAMA-3.2 3B',
+          latencyMs: 142,
+          growthFactor: 0.045,
+          bias: 'Rapid unit-economics triage',
+          note: (runway, opexM, capM) =>
+            runway >= 12
+              ? `Llama-3.2 3B projects a self-sustaining ${runway.toFixed(1)}-month runway on Rp ${capM}M capital. Monthly OPEX of Rp ${opexM}M remains safely within early-stage liquidity thresholds; allocate surplus toward customer acquisition.`
+              : `Llama-3.2 3B flags runway compression at ${runway.toFixed(1)} months. Reducing monthly OPEX by 15% extends operational horizon past the M12 inflection point.`,
+        },
+        qwen25: {
+          label: 'OLLAMA / QWEN-2.5 7B',
+          latencyMs: 268,
+          growthFactor: 0.062,
+          bias: 'Quantitative variance & compounding revenue',
+          note: (runway, opexM, capM) =>
+            runway >= 12
+              ? `Qwen-2.5 7B quantitative pass validates capital efficiency (${capM}M reserve vs ${opexM}M burn). Projected compounding revenue offsets OPEX drag by Q3, preserving positive net liquidity.`
+              : `Qwen-2.5 7B detects negative liquidity crossover before Month ${Math.max(1, Math.floor(runway))}. Staged milestone disbursements and tighter server/opex caps are advised prior to scale.`,
+        },
+        mistral7b: {
+          label: 'OLLAMA / MISTRAL 7B',
+          latencyMs: 234,
+          growthFactor: 0.032,
+          bias: 'Conservative downside stress-test',
+          note: (runway, opexM, capM) =>
+            runway >= 12
+              ? `Mistral 7B stress-test confirms resilience even under conservative revenue ramp. With Rp ${capM}M initial capital and Rp ${opexM}M burn, downside exposure remains bounded across 4 quarters.`
+              : `Mistral 7B downside stress-test marks liquidity depletion at Month ${Math.max(1, Math.floor(runway))}. Immediate OPEX trimming or bridge capitalization is required to maintain buffer.`,
+        },
+      };
+
+      let activeModelKey = 'llama32';
+
+      function formatIDRCompact(amount) {
+        const sign = amount < 0 ? '-' : '';
+        const abs = Math.abs(amount);
+        if (abs >= 1_000_000_000) return `${sign}Rp ${(abs / 1_000_000_000).toFixed(2)}B`;
+        return `${sign}Rp ${Math.round(abs / 1_000_000)}M`;
+      }
+
+      function formatIDRDots(amount) {
+        return 'Rp ' + Number(amount).toLocaleString('id-ID');
+      }
+
+      function updateSimulator() {
+        const capital = Number(faderCapital.value);
+        const opex = Number(faderOpex.value);
+        const profile = MODEL_PROFILES[activeModelKey];
+
+        valCapital.textContent = formatIDRDots(capital);
+        valOpex.textContent = formatIDRDots(opex);
+        engineReadout.textContent = profile.label;
+        kpiLatency.textContent = `${profile.latencyMs} ms`;
+
+        // Generate 13 data points (M0 to M12) combining OPEX burn + progressive revenue offset
+        const points = [];
+        let balance = capital;
+        let runwayMonths = capital / opex;
+        let crossedZeroAt = null;
+
+        for (let m = 0; m <= 12; m++) {
+          points.push({ month: m, value: balance });
+          if (m < 12) {
+            const simulatedRevenue = capital * profile.growthFactor * (m / 12) * 0.42;
+            const netDelta = simulatedRevenue - opex;
+            const nextBalance = balance + netDelta;
+            if (crossedZeroAt === null && balance >= 0 && nextBalance < 0) {
+              const frac = balance / Math.max(1, balance - nextBalance);
+              crossedZeroAt = m + frac;
+            }
+            balance = nextBalance;
+          }
+        }
+
+        const effectiveRunway = crossedZeroAt !== null ? crossedZeroAt : Math.min(36, runwayMonths);
+        const m12Balance = points[12].value;
+
+        kpiRunway.textContent = effectiveRunway >= 24 ? '24.0+ MO' : `${effectiveRunway.toFixed(1)} MO`;
+        kpiM12.textContent = formatIDRCompact(m12Balance);
+        kpiM12.style.color = m12Balance >= 0 ? 'var(--text-primary)' : 'var(--vermilion)';
+
+        const rawScore = Math.round(
+          Math.max(12, Math.min(98, (effectiveRunway / 18) * 65 + (m12Balance >= 0 ? 28 : 5)))
+        );
+        kpiScore.textContent = `${rawScore} / 100`;
+
+        // Executive Insight
+        const capM = Math.round(capital / 1_000_000);
+        const opexM = Math.round(opex / 1_000_000);
+        insightText.textContent = profile.note(effectiveRunway, opexM, capM);
+
+        if (m12Balance >= capital * 0.25) {
+          insightBadge.textContent = 'STATUS: OPTIMAL';
+          insightBadge.style.borderColor = 'var(--text-primary)';
+          insightBadge.style.color = 'var(--text-primary)';
+        } else if (m12Balance >= 0) {
+          insightBadge.textContent = 'STATUS: NOMINAL';
+          insightBadge.style.borderColor = 'var(--border-strong)';
+          insightBadge.style.color = 'var(--text-primary)';
+        } else {
+          insightBadge.textContent = 'STATUS: RUNWAY ALERT';
+          insightBadge.style.borderColor = 'var(--vermilion)';
+          insightBadge.style.color = 'var(--vermilion)';
+        }
+
+        renderCashflowSVG(points);
+      }
+
+      function renderCashflowSVG(points) {
+        const W = 680;
+        const H = 220;
+        const padL = 56;
+        const padR = 20;
+        const padT = 20;
+        const padB = 34;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        const values = points.map((p) => p.value);
+        const maxVal = Math.max(...values, 100_000_000);
+        const minVal = Math.min(...values, 0);
+        const span = Math.max(1, maxVal - minVal);
+
+        const toX = (m) => padL + (m / 12) * plotW;
+        const toY = (v) => padT + ((maxVal - v) / span) * plotH;
+
+        const zeroY = toY(0);
+
+        let pathD = '';
+        let areaD = '';
+        const circles = [];
+
+        points.forEach((pt, idx) => {
+          const x = toX(pt.month);
+          const y = toY(pt.value);
+          pathD += idx === 0 ? `M ${x.toFixed(1)} ${y.toFixed(1)}` : ` L ${x.toFixed(1)} ${y.toFixed(1)}`;
+          areaD += idx === 0 ? `M ${x.toFixed(1)} ${zeroY.toFixed(1)} L ${x.toFixed(1)} ${y.toFixed(1)}` : ` L ${x.toFixed(1)} ${y.toFixed(1)}`;
+          circles.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="${pt.value < 0 ? '#E63900' : 'var(--text-primary)'}" />`);
+        });
+        areaD += ` L ${toX(12).toFixed(1)} ${zeroY.toFixed(1)} Z`;
+
+        // Gridlines & month labels
+        let gridMarkup = '';
+        for (let m = 0; m <= 12; m += 2) {
+          const x = toX(m);
+          gridMarkup += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="var(--border-hairline)" stroke-width="1" />`;
+          gridMarkup += `<text x="${x}" y="${H - 12}" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="10">M${m}</text>`;
+        }
+
+        // Y-axis ticks
+        const yTicks = [maxVal, (maxVal + minVal) / 2, minVal];
+        yTicks.forEach((val) => {
+          const y = toY(val);
+          gridMarkup += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border-hairline)" stroke-width="1" />`;
+          gridMarkup += `<text x="${padL - 8}" y="${y + 3}" text-anchor="end" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="9">${formatIDRCompact(val).replace('Rp ', '')}</text>`;
+        });
+
+        cashflowSvg.innerHTML = `
+          ${gridMarkup}
+          <line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${W - padR}" y2="${zeroY.toFixed(1)}" stroke="var(--text-primary)" stroke-opacity="0.35" stroke-dasharray="4 3" stroke-width="1.2" />
+          <path d="${areaD}" fill="#E63900" fill-opacity="0.09" />
+          <path d="${pathD}" fill="none" stroke="#E63900" stroke-width="2.2" stroke-linejoin="round" />
+          ${circles.join('')}
+        `;
+      }
+
+      faderCapital.addEventListener('input', () => {
+        sound.playFaderTick();
+        updateSimulator();
+      });
+      faderOpex.addEventListener('input', () => {
+        sound.playFaderTick();
+        updateSimulator();
+      });
+
+      document.querySelectorAll('.model-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.model-pill').forEach((p) => p.classList.remove('is-active'));
+          pill.classList.add('is-active');
+          activeModelKey = pill.dataset.model;
+          updateSimulator();
+        });
+      });
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          faderCapital.value = btn.dataset.cap;
+          faderOpex.value = btn.dataset.opex;
+          updateSimulator();
+        });
+      });
+
+      updateSimulator();
+
+      /* -------------------------------------------------------
+         6. REAL ECOSYSTEM INDEX & SLIDE-OVER BLUEPRINT DRAWER
+         ------------------------------------------------------- */
+      const SYSTEMS = [
+        {
+          id: 'SYS-01',
+          name: 'M-Space AI Financial Engine',
+          category: 'FINTECH // LOCAL AI',
+          stack: ['Laravel', 'Tailwind CSS', 'Local Ollama LLM'],
+          repo: 'https://github.com/lankep1745',
+          summary: 'AI-powered smart business calculator & financial planner with sovereign local LLM inference.',
+          problem:
+            'Founders and SMEs need scenario-aware financial planning without transmitting confidential capital, burn-rate, and revenue figures to external cloud AI APIs.',
+          architecture:
+            'Laravel backend orchestrates deterministic ledger math and cash-flow projections, piping structured financial payloads to a local macOS Ollama instance over REST for zero-leakage executive commentary.',
+          execution: [
+            'Built interactive capital, OPEX, and runway modeling with live cash-flow telemetry.',
+            'Integrated local Ollama inference endpoints with prompt templates tailored for financial feasibility.',
+            'Engineered a high-contrast Swiss utility UI using Tailwind CSS for rapid decision scanning.'
+          ]
+        },
+        {
+          id: 'SYS-02',
+          name: 'RT/RW Community Management Portal',
+          category: 'CIVIC INFRASTRUCTURE // FINTECH',
+          stack: ['Laravel', 'Tailwind CSS', 'QRIS Payment Integration', 'Multi-Role RBAC'],
+          repo: 'https://github.com/lankep1745',
+          summary: 'Neighborhood administration, resident registry, and cashless dues settlement portal.',
+          problem:
+            'Indonesian neighborhood units (RT/RW) rely on fragmented spreadsheets and manual cash collection for monthly dues, creating audit friction and delayed reporting.',
+          architecture:
+            'Multi-tenant Laravel application enforcing strict Multi-Role RBAC across Residents, Treasurers, and RT/RW Chairs, paired with automated QRIS payment callbacks.',
+          execution: [
+            'Implemented granular Multi-Role RBAC middleware separating resident self-service from treasury approvals.',
+            'Integrated QRIS payment workflows with automated transaction reconciliation and receipt logs.',
+            'Delivered real-time neighborhood financial transparency boards in Tailwind CSS.'
+          ]
+        },
+        {
+          id: 'SYS-03',
+          name: 'Project E-Report Lana v2',
+          category: 'REPORTING // REAL-TIME WEB',
+          stack: ['Laravel', 'Livewire', 'Tailwind CSS', 'MySQL'],
+          repo: 'https://github.com/lankep1745',
+          summary: 'Reactive incident & institutional reporting platform powered by Laravel Livewire.',
+          problem:
+            'Conventional reporting forms require heavy page reloads and fragmented state management, slowing down high-volume submission and verification workflows.',
+          architecture:
+            'Server-driven reactive architecture using Laravel Livewire over a normalized MySQL schema, delivering SPA-grade responsiveness without client-side API boilerplate.',
+          execution: [
+            'Built reactive Livewire components for instant ticket filtering, status transitions, and search.',
+            'Designed normalized MySQL tables with indexed audit trails for rapid report retrieval.',
+            'Refined v2 UI hierarchy for clear priority triage and zero-latency form validation.'
+          ]
+        },
+        {
+          id: 'SYS-04',
+          name: 'Taman Ceria 20-in-1 EdTech Platform',
+          category: 'EDTECH // INTERACTIVE GAMES',
+          stack: ['React', 'Tailwind CSS', 'Laravel', 'MySQL'],
+          repo: 'https://github.com/lankep1745',
+          summary: 'Interactive educational web game platform featuring 20 curated modules for elementary students.',
+          problem:
+            'Elementary school learning platforms often suffer from sluggish interfaces or disconnected mini-apps that fail to track unified student progress.',
+          architecture:
+            'Decoupled React + Tailwind CSS interactive game runtime backed by a Laravel REST API and MySQL persistence layer for unified scoring and module progression.',
+          execution: [
+            'Engineered 20 distinct interactive learning mini-games inside a cohesive React shell.',
+            'Connected progress tracking and score persistence to Laravel & MySQL endpoints.',
+            'Designed tactile, accessible controls tuned for elementary-age comprehension and touch/mouse input.'
+          ]
+        },
+        {
+          id: 'SYS-05',
+          name: '3D Space Interactive Portfolio',
+          category: 'SPATIAL WEB // WEBGL',
+          stack: ['Three.js', 'WebGL', 'Multi-Axis Spatial Scroll'],
+          repo: 'https://github.com/lankep1745',
+          summary: 'Multi-axis spatial scroll portfolio experience inspired by Igloo Inc.',
+          problem:
+            'Standard vertical web layouts flatten spatial storytelling and fail to demonstrate real-time GPU rendering capability.',
+          architecture:
+            'Custom Three.js scene graph synchronized to multi-axis scroll interpolation, driving camera splines, depth-layered geometry, and WebGL shader transitions.',
+          execution: [
+            'Choreographed smooth multi-axis camera trajectories mapped to user scroll velocity.',
+            'Optimized WebGL geometry draw calls and lighting passes to sustain 60fps across viewports.',
+            'Constructed an atmospheric spatial showcase inspired by Igloo Inc. visual rigor.'
+          ]
+        },
+        {
+          id: 'SYS-06',
+          name: 'Dual-Mode 3D Browser Sandbox',
+          category: '3D SIMULATION // WORLD ENGINE',
+          stack: ['Three.js', 'WebGL', 'Dynamic Weather', 'State Engine'],
+          repo: 'https://github.com/lankep1745',
+          summary: 'Browser-based 3D environment with Learning & Open-World Exploration maps, weather, and customization.',
+          problem:
+            'Educational 3D tools rarely combine structured guided learning zones with open-ended sandbox exploration and real-time environmental feedback.',
+          architecture:
+            'Modular browser 3D world engine supporting hot-swappable Learning and Open-World maps, dynamic atmospheric weather states, and persistent avatar/vehicle loadouts.',
+          execution: [
+            'Built dual-mode map switching between structured Learning zones and Open-World Exploration.',
+            'Implemented real-time dynamic weather cycles affecting lighting, fog, and particle atmosphere.',
+            'Added interactive avatar and vehicle customization systems directly inside the browser canvas.'
+          ]
+        },
+        {
+          id: 'SYS-07',
+          name: 'macOS Python Voice Kernel',
+          category: 'LOCAL AUTOMATION // DESKTOP OS',
+          stack: ['Python', 'Local TTS', 'AppleScript', 'macOS Automation'],
+          repo: 'https://github.com/lankep1745',
+          summary: 'Local macOS voice assistant featuring personalized "Lana" wake-greeting and Spotify automation.',
+          problem:
+            'Cloud voice assistants introduce network latency, privacy exposure, and rigid command ecosystems when controlling local macOS media workflows.',
+          architecture:
+            'Lightweight Python daemon executing offline local Text-to-Speech synthesis and dispatching native AppleScript IPC commands to macOS applications.',
+          execution: [
+            'Configured personalized "Lana" wake-greeting synthesis via local macOS TTS pipelines.',
+            'Engineered AppleScript bridges for hands-free Spotify playback, track control, and state queries.',
+            'Eliminated external cloud dependencies for deterministic offline desktop responsiveness.'
+          ]
+        }
+      ];
+
+      const ecosystemList = document.getElementById('ecosystem-list');
+      const drawerBackdrop = document.getElementById('blueprint-drawer');
+      const closeDrawerBtn = document.getElementById('close-drawer');
+
+      const drawerIndex = document.getElementById('drawer-index');
+      const drawerCategory = document.getElementById('drawer-category');
+      const drawerTitle = document.getElementById('drawer-title');
+      const drawerStack = document.getElementById('drawer-stack');
+      const drawerProblem = document.getElementById('drawer-problem');
+      const drawerArchitecture = document.getElementById('drawer-architecture');
+      const drawerExecution = document.getElementById('drawer-execution');
+      const drawerRepoLink = document.getElementById('drawer-repo-link');
+
+      function renderEcosystemRows() {
+        ecosystemList.innerHTML = SYSTEMS.map((sys) => {
+          const stackBadges = sys.stack
+            .map((tech) => `<span class="px-2 py-0.5 border hairline text-[11px] font-mono whitespace-nowrap">${tech}</span>`)
+            .join('');
+
+          return `
+            <div role="listitem" tabindex="0" data-sys-id="${sys.id}" class="ledger-row cursor-pointer py-5 px-3 sm:px-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center focus:outline-none focus:bg-surface">
+              <div class="lg:col-span-5 flex items-start sm:items-center gap-4">
+                <span class="font-mono text-xs font-bold text-vermilion shrink-0">${sys.id}</span>
+                <div>
+                  <div class="font-display text-lg sm:text-xl font-bold uppercase tracking-tight">${sys.name}</div>
+                  <div class="text-xs text-slate mt-0.5">${sys.summary}</div>
+                </div>
+              </div>
+              <div class="lg:col-span-4 flex flex-wrap gap-1.5">
+                ${stackBadges}
+              </div>
+              <div class="lg:col-span-3 flex items-center justify-between lg:justify-end gap-4 font-mono text-xs">
+                <a href="${sys.repo}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="hover:text-vermilion underline underline-offset-4 text-slate" data-click>
+                  GITHUB REPO ↗
+                </a>
+                <span class="row-arrow font-semibold uppercase inline-flex items-center gap-1">
+                  BLUEPRINT →
+                </span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        ecosystemList.querySelectorAll('[data-sys-id]').forEach((row) => {
+          row.addEventListener('click', () => openDrawer(row.dataset.sysId));
+          row.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openDrawer(row.dataset.sysId);
+            }
+          });
+        });
+      }
+
+      function openDrawer(sysId) {
+        const sys = SYSTEMS.find((s) => s.id === sysId);
+        if (!sys) return;
+
+        sound.playDrawerOpen();
+        drawerIndex.textContent = sys.id;
+        drawerCategory.textContent = sys.category;
+        drawerTitle.textContent = sys.name;
+        drawerStack.innerHTML = sys.stack
+          .map((t) => `<span class="px-2.5 py-1 border hairline-strong font-medium">${t}</span>`)
+          .join('');
+        drawerProblem.textContent = sys.problem;
+        drawerArchitecture.textContent = sys.architecture;
+        drawerExecution.innerHTML = sys.execution
+          .map((item) => `<li class="flex items-start gap-2.5"><span class="font-mono text-vermilion font-bold mt-0.5">▪</span><span>${item}</span></li>`)
+          .join('');
+        drawerRepoLink.href = sys.repo;
+
+        drawerBackdrop.classList.add('is-open');
+        drawerBackdrop.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeDrawer() {
+        if (!drawerBackdrop.classList.contains('is-open')) return;
+        sound.playClick(980, 0.02, 0.05);
+        drawerBackdrop.classList.remove('is-open');
+        drawerBackdrop.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      closeDrawerBtn.addEventListener('click', closeDrawer);
+      drawerBackdrop.addEventListener('click', (e) => {
+        if (e.target === drawerBackdrop) closeDrawer();
+      });
+
+      renderEcosystemRows();
+
+      /* -------------------------------------------------------
+         7. COLLABORATION CTA MODAL
+         ------------------------------------------------------- */
+      const collabModal = document.getElementById('collab-modal');
+      const closeModalBtn = document.getElementById('close-modal');
+      const collabForm = document.getElementById('collab-form');
+      const briefFeedback = document.getElementById('brief-feedback');
+
+      function openModal() {
+        sound.playDrawerOpen();
+        briefFeedback.classList.add('hidden');
+        collabModal.classList.add('is-open');
+        collabModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        if (!collabModal.classList.contains('is-open')) return;
+        sound.playClick(980, 0.02, 0.05);
+        collabModal.classList.remove('is-open');
+        collabModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      document.getElementById('open-collab-hero').addEventListener('click', openModal);
+      document.getElementById('open-collab-dossier').addEventListener('click', openModal);
+      closeModalBtn.addEventListener('click', closeModal);
+      collabModal.addEventListener('click', (e) => {
+        if (e.target === collabModal) closeModal();
+      });
+
+      collabForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        sound.playClick(1500, 0.03, 0.08);
+        const name = document.getElementById('brief-name').value.trim();
+        const scope = document.getElementById('brief-scope').value;
+        const notes = document.getElementById('brief-notes').value.trim();
+
+        const formattedBrief =
+          `M-SPACE CORP. // STUDIO BRIEF\n` +
+          `FROM: ${name}\n` +
+          `TRACK: ${scope}\n` +
+          `OBJECTIVES: ${notes}\n` +
+          `TO: Maulana Ahmad Khairunnas (Lana) — https://linkedin.com/in/maulana-khairunnas`;
+
+        let copied = false;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(formattedBrief);
+            copied = true;
+          } catch (_) {}
+        }
+
+        briefFeedback.textContent = copied
+          ? 'BRIEF COMPILED & COPIED TO CLIPBOARD — SEND VIA LINKEDIN OR GITHUB.'
+          : 'BRIEF COMPILED — REACH OUT DIRECTLY VIA LINKEDIN (maulana-khairunnas).';
+        briefFeedback.classList.remove('hidden');
+      });
+
+      /* Global Escape Handler */
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDrawer();
+          closeModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
